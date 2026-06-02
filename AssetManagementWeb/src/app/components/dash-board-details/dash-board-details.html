@@ -1,0 +1,194 @@
+<!-- DASHBOARD -->
+ <div class="profile-box">
+ <div class="dashboard-header">
+
+  <div class="profile-mini">
+
+    <div
+      class="profile-avatar"
+      [ngClass]="loggedInRole.toLowerCase() === 'admin' ? 'admin-avatar' : 'user-avatar'">
+
+      {{ loggedInRole.toLowerCase() === 'admin' ? 'A' : 'U' }}
+    </div>
+
+    <div class="profile-text">
+
+      <span class="profile-username">
+        {{loggedInUser}}
+      </span>
+
+      <span class="profile-userrole">
+        {{loggedInRole}}
+      </span>
+
+    </div>
+
+  </div>
+</div>
+</div>
+
+<div class="dashboard">
+
+  <h2 class="page-title">Dashboard</h2>
+  
+
+  <!-- TOP CARDS -->
+  <div class="stats-grid">
+
+    <div class="stats-card">
+      <div class="stats-icon blue">
+        <i class="fa-solid fa-desktop"></i>
+      </div>
+
+      <div>
+        <h4>Total Assets</h4>
+        <h2>{{totalAssets}}</h2>
+      </div>
+    </div>
+
+    <div class="stats-card">
+      <div class="stats-icon green">
+        <i class="fa-solid fa-circle-check"></i>
+      </div>
+
+      <div>
+        <h4>Available Assets</h4>
+        <h2>{{availableAsset}}</h2>
+      </div>
+    </div>
+
+    <div class="stats-card">
+      <div class="stats-icon orange">
+        <i class="fa-solid fa-user"></i>
+      </div>
+
+      <div>
+        <h4>Assigned Assets</h4>
+        <h2>{{assignedAsset}}</h2>
+      </div>
+    </div>
+
+    <div class="stats-card">
+      <div class="stats-icon purple">
+        <i class="fa-solid fa-user-group"></i>
+      </div>
+
+      <div>
+        <h4>Total Users</h4>
+        <h2>{{totalUsers}}</h2>
+      </div>
+    </div>
+
+    <div class="stats-card">
+      <div class="stats-icon pink">
+        <i class="fa-solid fa-layer-group"></i>
+      </div>
+
+      <div>
+        <h4>Total Categories</h4>
+        <h2>{{totalCategories}}</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CHARTS -->
+  <div class="charts-grid">
+
+    <!-- PIE -->
+    <div class="card">
+      <div class="card-header">
+        <h3>Assets By Status</h3>
+      </div>
+
+      <div class="chart-layout">
+
+        <div class="chart-box">
+          <canvas
+            baseChart
+            [data]="pieChartData"
+            [type]="pieChartType">
+          </canvas>
+        </div>
+
+        <div class="legend">
+
+          <div class="legend-item">
+            <span class="dot green"></span>
+            Available
+          </div>
+
+          <div class="legend-item">
+            <span class="dot orange"></span>
+            Assigned
+          </div>
+
+          <!-- <div class="legend-item">
+            <span class="dot yellow"></span>
+            Maintenance
+          </div> -->
+
+          <div class="legend-item">
+            <span class="dot gray"></span>
+            Repaired
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- BAR -->
+    <div class="card">
+      <div class="card-header">
+        <h3>Assets By Category</h3>
+      </div>
+
+      <canvas
+        baseChart
+        [data]="barChartData"
+        [options]="barChartOptions"
+        [type]="barChartType">
+      </canvas>
+    </div>
+
+    <!-- TABLE -->
+    <div class="card">
+
+      <div class="card-header">
+        <h3>Recent Assignments</h3>
+
+      
+      </div>
+
+      <div class="table-wrapper">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Product</th>
+              <th>Date</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor = "let item of assignments">
+                <td>{{item.userName}}</td>
+                <td>{{item.assetName}}</td>
+                <td>{{item.assignedDate}}</td>
+                <td>{{item.assetStatus}}</td>
+            </tr>
+          
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+</div>

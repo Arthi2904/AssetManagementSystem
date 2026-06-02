@@ -1,0 +1,155 @@
+<!-- DASHBOARD -->
+ <div class="profile-box">
+ <div class="dashboard-header">
+
+  <div class="profile-mini">
+
+    <div
+      class="profile-avatar"
+      [ngClass]="loggedInRole.toLowerCase() === 'admin' ? 'admin-avatar' : 'user-avatar'">
+
+      {{ loggedInRole.toLowerCase() === 'admin' ? 'A' : 'U' }}
+    </div>
+
+    <div class="profile-text">
+
+      <span class="profile-username">
+        {{loggedInUser}}
+      </span>
+
+      <span class="profile-userrole">
+        {{loggedInRole}}
+      </span>
+
+    </div>
+
+  </div>
+</div>
+</div>
+
+<div class="card asset-card">
+
+  <!-- HEADER -->
+  <div class="asset-header">
+
+    <div class="asset-header-left">
+      <h3>All Users</h3>
+    </div>
+
+  <div class="asset-header-right">
+
+  <input
+    type="text"
+    placeholder="Search UserDetails..."
+    class="search-input"
+    [(ngModel)]="searchText"
+  />
+
+  <button class="search-btn" (click)="onSearch()">
+    <i class="fa fa-search"></i>
+    Search
+  </button>
+
+  <button class="primary-btn" (click)="addUser()">
+    <i class="fa-solid fa-plus"></i>
+    Add Users
+  </button>
+
+</div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-wrapper">
+    <table>
+
+      <thead>
+        <tr>
+          <th>SNo</th>
+              <th (click)="sortData('userName')" class="sortable">
+      UserName
+
+      <span *ngIf="sortColumn === 'userName'">
+        {{ sortDirection === 'asc' ? '▲' : '▼' }}
+      </span>
+    </th>
+
+    <!-- USERROLE -->
+    <th (click)="sortData('userRole')" class="sortable">
+      UserRole
+
+      <span *ngIf="sortColumn === 'userRole'">
+        {{ sortDirection === 'asc' ? '▲' : '▼' }}
+      </span>
+    </th>
+
+    <!-- USERSTATUS -->
+    <th (click)="sortData('userStatus')" class="sortable">
+      UserStatus
+
+      <span *ngIf="sortColumn === 'userStatus'">
+        {{ sortDirection === 'asc' ? '▲' : '▼' }}
+      </span>
+    </th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+    <tbody>
+  <tr *ngFor="let item of filteredAssets; let i = index; trackBy: trackById">
+
+    <td>{{ i + 1 }}</td>
+    <td>{{ item.userName }}</td>
+    <td>{{ item.userRole }}</td> 
+    <td>{{ item.userStatus }}</td>
+
+    <td>
+      <div class="actions">
+        <i class="fa-solid fa-pen" (click)="editUser(item)"></i>
+        <i class="fa-solid fa-trash" (click)="deleteUser(item)"></i>
+      </div>
+    </td>
+
+  </tr>
+</tbody>
+
+    </table>
+  </div>
+
+</div>
+<!-- PAGINATION -->
+<div class="pagination-wrapper">
+
+  <div class="pagination-info">
+    Showing {{ (currentPage - 1) * pageSize + 1 }}
+    to {{ getToRecord() }}
+    of {{ totalRecords }} entries
+  </div>
+
+  <div class="pagination">
+
+    <button
+      class="page-btn"
+      (click)="changePage(currentPage - 1)"
+      [disabled]="currentPage === 1">
+      ‹
+    </button>
+
+    <button
+      class="page-btn"
+      *ngFor="let page of getPages()"
+      (click)="changePage(+page)"
+      [disabled]="page === '...'"
+      [class.active]="page === currentPage">
+      {{ page }}
+    </button>
+
+    <button
+      class="page-btn"
+      (click)="changePage(currentPage + 1)"
+      [disabled]="currentPage === totalPages">
+      ›
+    </button>
+
+  </div>
+
+</div>

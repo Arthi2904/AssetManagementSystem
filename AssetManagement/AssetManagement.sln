@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36811.4 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AssetManagement", "AssetManagement\AssetManagement.csproj", "{95383171-96D4-460F-8774-4AF297607FC3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{95383171-96D4-460F-8774-4AF297607FC3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{95383171-96D4-460F-8774-4AF297607FC3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{95383171-96D4-460F-8774-4AF297607FC3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{95383171-96D4-460F-8774-4AF297607FC3}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0FF56442-09FD-4A89-AFB7-0992F14A95DB}
+	EndGlobalSection
+EndGlobal

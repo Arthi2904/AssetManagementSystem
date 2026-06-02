@@ -1,0 +1,203 @@
+<div class="profile-box">
+ <div class="dashboard-header">
+
+  <div class="profile-mini">
+
+    <div
+      class="profile-avatar"
+      [ngClass]="loggedInRole.toLowerCase() === 'admin' ? 'admin-avatar' : 'user-avatar'">
+
+      {{ loggedInRole.toLowerCase() === 'admin' ? 'A' : 'U' }}
+    </div>
+
+    <div class="profile-text">
+
+      <span class="profile-username">
+        {{loggedInUser}}
+      </span>
+
+      <span class="profile-userrole">
+        {{loggedInRole}}
+      </span>
+
+    </div>
+
+  </div>
+</div>
+</div>
+<div class="page-wrapper">
+
+  <div class="form-card">
+
+    <!-- HEADER -->
+    <div class="form-header">
+      <div>
+        <h2>{{ isEditMode ? 'Edit User' : 'Add User' }}</h2>
+        <p>{{ isEditMode ? 'Update user details below' : 'Create a new user account with required details' }}</p>
+      </div>
+
+      <div class="header-icon">
+        <span>👤</span>
+      </div>
+    </div>
+
+    <!-- BODY -->
+    <div class="form-body">
+
+      <!-- USER ID -->
+      <div class="form-row">
+        <label>User ID</label>
+
+        <div class="input-area">
+          <input
+            type="text"
+            placeholder="Enter User ID"
+            [(ngModel)]="assetForm.userId"
+          />
+        </div>
+      </div>
+
+      <!-- USER NAME -->
+      <div class="form-row">
+        <label>User Name</label>
+
+        <div class="input-area">
+          <input
+            type="text"
+            placeholder="Enter User Name"
+            [(ngModel)]="assetForm.userName"
+          />
+        </div>
+      </div>
+
+      <!-- GENDER -->
+      <div class="form-row">
+        <label>User Gender</label>
+
+        <div class="input-area">
+          <div class="radio-box">
+            <label>
+              <input
+                type="radio"
+                name="userGender"
+                [(ngModel)]="assetForm.userGender"
+                value="Male"
+              />
+              Male
+            </label>
+
+            <label>
+              <input
+                type="radio"
+                name="userGender"
+                [(ngModel)]="assetForm.userGender"
+                value="Female"
+              />
+              Female
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROLE -->
+      <div class="form-row">
+        <label>User Role</label>
+
+        <div class="input-area">
+          <div class="radio-box">
+            <label>
+              <input
+                type="radio"
+                name="userRole"
+                [(ngModel)]="assetForm.userRole"
+                value="Admin"
+              />
+              Admin
+            </label>
+
+            <label>
+              <input
+                type="radio"
+                name="userRole"
+                [(ngModel)]="assetForm.userRole"
+                value="User"
+              />
+              User
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATUS -->
+      <div class="form-row">
+        <label>User Status</label>
+
+        <div class="input-area">
+          <div class="radio-box">
+            <label>
+              <input
+                type="radio"
+                name="userStatus"
+                [(ngModel)]="assetForm.userStatus"
+                value="Active"
+              />
+              Active
+            </label>
+
+            <label>
+              <input
+                type="radio"
+                name="userStatus"
+                [(ngModel)]="assetForm.userStatus"
+                value="InActive"
+              />
+              Inactive
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="form-row" *ngIf="!isEditMode">
+        <label>User Password</label>
+
+        <div class="input-area">
+          <input
+            type="password"
+            placeholder="Enter Password"
+            [(ngModel)]="assetForm.userPassword"
+          />
+        </div>
+      </div>
+
+      <!-- CONFIRM PASSWORD -->
+      <div class="form-row" *ngIf="!isEditMode">
+        <label>Confirm Password</label>
+
+        <div class="input-area">
+          <input
+            type="password"
+            placeholder="Confirm Password"
+            [(ngModel)]="assetForm.confirmPassword"
+          />
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="form-actions">
+
+      <button class="cancel-btn" (click)="closeForm()">
+        Cancel
+      </button>
+
+      <button class="save-btn" (click)="addUser()">
+          {{ isEditMode ? 'Update User' : '+ Save User' }}
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

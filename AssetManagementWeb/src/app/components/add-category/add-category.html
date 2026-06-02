@@ -1,0 +1,88 @@
+<div class="profile-box">
+ <div class="dashboard-header">
+
+  <div class="profile-mini">
+
+    <div
+      class="profile-avatar"
+      [ngClass]="loggedInRole.toLowerCase() === 'admin' ? 'admin-avatar' : 'user-avatar'">
+
+      {{ loggedInRole.toLowerCase() === 'admin' ? 'A' : 'U' }}
+    </div>
+
+    <div class="profile-text">
+
+      <span class="profile-username">
+        {{loggedInUser}}
+      </span>
+
+      <span class="profile-userrole">
+        {{loggedInRole}}
+      </span>
+
+    </div>
+
+  </div>
+</div>
+</div>
+<div class="page-wrapper">
+
+  <div class="form-card">
+
+    <!-- HEADER -->
+    <div class="form-header">
+      <div>
+        <h2>Add Category</h2>
+        <p>Create a new category account with required details</p>
+      </div>
+
+      <div class="header-icon">
+        <span>👤</span>
+      </div>
+    </div>
+
+    <!-- BODY -->
+    <div class="form-body">
+
+      <!-- USER ID -->
+      <div class="form-row">
+        <label>Category ID</label>
+
+        <div class="input-area">
+          <input
+            type="text"
+            placeholder="Enter Category ID"
+            [(ngModel)]="assetForm.categoryId"
+          />
+        </div>
+      </div>
+
+      <!-- USER NAME -->
+      <div class="form-row">
+        <label>CategoryName</label>
+
+        <div class="input-area">
+          <input
+            type="text"
+            placeholder="Enter Category Name"
+            [(ngModel)]="assetForm.categoryName"
+          />
+        </div>
+      </div>
+      </div>
+    <!-- ACTIONS -->
+    <div class="form-actions">
+
+      <button class="cancel-btn" (click)="closeForm()">
+        Cancel
+      </button>
+
+      <button class="save-btn" (click)="addCategory()">
+        + Save Category
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,86 @@
+<!-- DASHBOARD -->
+ <div class="profile-box">
+ <div class="dashboard-header">
+
+  <div class="profile-mini">
+
+    <div
+      class="profile-avatar"
+      [ngClass]="loggedInRole.toLowerCase() === 'admin' ? 'admin-avatar' : 'user-avatar'">
+
+      {{ loggedInRole.toLowerCase() === 'admin' ? 'A' : 'U' }}
+    </div>
+
+    <div class="profile-text">
+
+      <span class="profile-username">
+        {{loggedInUser}}
+      </span>
+
+      <span class="profile-userrole">
+        {{loggedInRole}}
+      </span>
+
+    </div>
+
+  </div>
+</div>
+</div>
+<div class="page-container">
+
+    <div class="page-title">
+  <h2>Return Assets</h2>
+  <p>Manage and return assigned assets</p>
+</div>
+  <!-- SEARCH -->
+  <div class="search-box">
+    <input
+      type="text"
+      placeholder="Search asset name..."
+      [(ngModel)]="searchText"
+      (input)="applyFilters()"
+    />
+
+    <button (click)="getAssets()">Search</button>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-container">
+
+    <!-- HEADER -->
+    <div class="table-header">
+      <div>Asset Name</div>
+      <div>Category</div>
+      <div>Status</div>
+      <div>Action</div>
+    </div>
+
+    <!-- ROWS -->
+    <div class="table-row" *ngFor="let item of filteredAssets">
+
+      <div>{{ item.assetName }}</div>
+
+      <div>{{ item.categoryName }}</div>
+
+      <div>
+        <span class="status" [ngClass]="item.assetStatus">
+          {{ item.assetStatus }}
+        </span>
+      </div>
+
+      <div>
+        <button class="assign-btn" (click)="assignAsset(item)">
+          Return
+        </button>
+      </div>
+
+    </div>
+
+    <!-- NO DATA -->
+    <div *ngIf="filteredAssets.length === 0" class="no-data">
+      No assets found
+    </div>
+
+  </div>
+
+</div>

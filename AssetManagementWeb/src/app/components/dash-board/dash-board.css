@@ -1,0 +1,104 @@
+/* html, body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+} */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.main {
+    display: flex;
+    height: 98vh;
+    overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background: #101074;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.logo-icon {
+    font-size: 35px;
+}
+
+.logo-title {
+    font-weight: bold;
+}
+
+.logo-subtitle {
+    font-size: 12px;
+}
+
+/* Menu */
+.menu {
+    flex: 1;
+}
+
+.menu-section {
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.menu-item:hover {
+    background-color: #3817f3; ;
+    border-radius: 5px;
+}
+
+/* Logout */
+.logout {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+/* Right Content */
+.content {
+    flex: 1;
+    background: aliceblue;
+    padding: 20px;
+}
+
+.settings-icon {
+    color: red;
+    font-size: 20px;
+}
+.active-menu {
+    background-color: #3817f3;
+    border-radius: 5px;
+}
+.sidebar {
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+.content {
+    overflow-y: auto;
+}
+.menu-item {
+    transition: all 0.2s ease;
+}

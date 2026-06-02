@@ -1,0 +1,16 @@
+# Visual Studio
+.vs/
+bin/
+obj/
+
+# User files
+*.user
+*.suo
+
+# Publish output
+PublishedFiles/
+
+# Ignore nested Visual Studio folders
+**/.vs/
+**/bin/
+**/obj/

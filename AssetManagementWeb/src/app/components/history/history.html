@@ -1,0 +1,68 @@
+<!-- DASHBOARD -->
+ <div class="profile-box">
+ <div class="dashboard-header">
+
+  <div class="profile-mini">
+
+    <div
+      class="profile-avatar"
+      [ngClass]="loggedInRole.toLowerCase() === 'admin' ? 'admin-avatar' : 'user-avatar'">
+
+      {{ loggedInRole.toLowerCase() === 'admin' ? 'A' : 'U' }}
+    </div>
+
+    <div class="profile-text">
+
+      <span class="profile-username">
+        {{loggedInUser}}
+      </span>
+
+      <span class="profile-userrole">
+        {{loggedInRole}}
+      </span>
+
+    </div>
+
+  </div>
+</div>
+</div>
+<div class="card asset-card">
+
+  <!-- HEADER -->
+  <div class="asset-header">
+
+    <div class="asset-header-left">
+      <h3>Assignment History</h3>
+    </div>
+
+</div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-wrapper">
+    <table>
+
+      <thead>
+        <tr>
+          <th> SNo</th>
+          <th> Asset Name</th>
+          <th> Assigned To</th>
+          <th> Assigned Date </th>
+          <th> Returned Date</th>
+        </tr>
+      </thead>
+
+    <tbody>
+        <tr *ngFor="let item of allAsset; let i = index; trackBy: trackById">
+
+    <td>{{ i + 1 }}</td>
+    <td>{{ item.assetName }}</td>
+    <td>{{ item.userName }}</td>
+    <td>{{ item.assignedDate }}</td> 
+    <td>{{ item.returnedDate }}</td>
+
+  </tr>
+</tbody>
+
+    </table>
+  </div>

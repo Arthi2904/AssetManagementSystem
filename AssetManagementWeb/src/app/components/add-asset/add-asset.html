@@ -1,0 +1,122 @@
+<div class="profile-box">
+ <div class="dashboard-header">
+
+  <div class="profile-mini">
+
+    <div
+      class="profile-avatar"
+      [ngClass]="loggedInRole.toLowerCase() === 'admin' ? 'admin-avatar' : 'user-avatar'">
+
+      {{ loggedInRole.toLowerCase() === 'admin' ? 'A' : 'U' }}
+    </div>
+
+    <div class="profile-text">
+
+      <span class="profile-username">
+        {{loggedInUser}}
+      </span>
+
+      <span class="profile-userrole">
+        {{loggedInRole}}
+      </span>
+
+    </div>
+
+  </div>
+</div>
+</div>
+<div class="form-card">
+
+  <div class="form-header">
+    <h2>{{ isEditMode ? 'Edit Asset' : 'Add Asset' }}</h2>
+
+<p>
+  {{ isEditMode ? 'Update asset details below' : 'Fill all required details below' }}
+</p>
+  </div>
+
+  <div class="form-body">
+
+    <div class="form-row">
+      <label>Asset Name</label>
+      <input type="text" [(ngModel)]="assetForm.assetName" />
+    </div>
+      <div class="form-row">
+        <label>Asset Status</label>
+
+        <div class="input-area">
+          <div class="radio-box">
+            <label>
+              <input
+                type="radio"
+                name="assetStatus"
+                [(ngModel)]="assetForm.assetStatus"
+                value="Available"
+              />
+              Available
+            </label>
+
+            <label>
+              <input
+                type="radio"
+                name="assetStatus"
+                [(ngModel)]="assetForm.assetStatus"
+                value="Assigned"
+              />
+              Assigned
+            </label>
+             <label>
+              <input
+                type="radio"
+                name="userStatus"
+                [(ngModel)]="assetForm.assetStatus"
+                value="UnderRepair"
+              />
+              UnderRepair
+            </label>
+        
+          </div>
+        </div>
+      </div>
+
+
+    <div class="form-row">
+      <label>Category Id</label>
+      <input type="number" [(ngModel)]="assetForm.categoryId" />
+    </div>
+
+    <div class="form-row">
+      <label>Purchase Date</label>
+      <input type="date" [(ngModel)]="assetForm.purchaseDate" />
+    </div>
+
+    <div class="form-row">
+      <label>Price</label>
+      <input type="number" [(ngModel)]="assetForm.price" />
+    </div>
+
+    <!-- <div class="form-row">
+      <label>Status</label>
+      <input type="text" [(ngModel)]="assetForm.assetStatus" />
+    </div> -->
+
+    <!-- <div class="form-row">
+      <label>Created By</label>
+      <input type="text" [(ngModel)]="assetForm.createdBy" />
+    </div> -->
+
+  </div>
+
+  <div class="form-actions">
+
+    <button class="cancel-btn" (click)="closeForm()">
+      Cancel
+    </button>
+
+     <button class="save-btn" (click)="saveAsset()">
+    {{ isEditMode ? 'Update Asset' : 'Save Asset' }}
+  </button>
+
+  </div>
+
+</div>

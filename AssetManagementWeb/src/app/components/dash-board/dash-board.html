@@ -1,0 +1,49 @@
+<!-- Move this to <head> -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<div class="main">
+    <div class="sidebar">
+        
+        <div class="logo">
+            <i class="fa-solid fa-desktop logo-icon"></i>
+            <div>
+                <div class="logo-title">ASSET</div>
+                <div class="logo-subtitle">MANAGEMENT SYSTEM</div>
+            </div>
+        </div>
+
+        <div class="menu">
+            <div class="menu-item" (click)="goToDashboard()">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </div>
+
+            <div class="menu-section">MASTERS</div>
+            <div class="menu-item" (click)="goToUsers()"><i class="fa-solid fa-users"></i><span>Users</span></div>
+            <div class="menu-item" (click)="goToCategories()"><i class="fa-solid fa-layer-group"></i><span>Categories</span></div>
+            <div class="menu-item" (click)="goToAssets()"><i class="fa-solid fa-warehouse"></i><span>Assets</span></div>
+
+            <div class="menu-section">TRANSACTIONS</div>
+            <div class="menu-item" (click)="goToAssignAssets()"><i class="fa-solid fa-user-check"></i><span>Assign Asset</span></div>
+            <div class="menu-item" (click)="goToReturnAssets()"><i class="fa-solid fa-rotate-left"></i><span>Return Asset</span></div>
+            <div class="menu-item" (click)="goToHistory()"><i class="fa-solid fa-clock"></i><span>History</span></div>
+
+            <div class="menu-section">REPORTS</div>
+            <div class="menu-item" (click)="goToReports()"><i class="fa-solid fa-chart-line"></i><span>Reports</span></div>
+
+           
+
+        </div>
+
+        <div class="logout">
+       
+            <div class="menu-item" (click)="goToLogout()"><i class="fa-solid fa-right-from-bracket"></i><span>Logout</span></div>
+        </div>
+
+    </div>
+
+    <div class="content">
+         <router-outlet></router-outlet>
+    </div>
+
+</div>
